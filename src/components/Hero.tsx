@@ -75,7 +75,7 @@ export function Hero({ onPrimaryCta, onSecondaryCta }: HeroProps) {
                   src={HERO_IMAGE}
                   alt="عبد الله في استوديو التصوير وصناعة المحتوى"
                   fallbackTitle="عبد الله — التصوير وصناعة المحتوى"
-                  className="w-full h-full lg:h-full object-cover"
+                  className="w-full h-full lg:h-full object-cover object-[center_20%]"
                   priority
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#360512]/65 via-transparent to-transparent" />
