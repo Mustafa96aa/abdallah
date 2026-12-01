@@ -1,4 +1,4 @@
-export type CapabilityCategory = 'all' | 'photography' | 'management' | 'ads';
+export type CapabilityCategory = 'all' | 'photography' | 'management' | 'ads' | 'identity';
 export type ProjectCategory = 'photography' | 'management' | 'ads';
 
 export interface CapabilityItem {
@@ -47,7 +47,9 @@ export interface HeroMetric {
   context: string;
 }
 
-export const CONTACT_EMAIL = 'aboodee2004sh@gmail.com';
+export const CONTACT_PHONE = '+963940274824';
+export const CONTACT_PHONE_DISPLAY = '+963 940 274 824';
+export const WHATSAPP_URL = 'https://wa.me/963940274824';
 
 export const HERO_IMAGE = '/src/assets/images/abdullah_hero_studio_1795047250647.jpg';
 
@@ -80,6 +82,7 @@ export const CAPABILITY_FILTERS: { id: CapabilityCategory; label: string }[] = [
   { id: 'photography', label: 'التصوير والمحتوى' },
   { id: 'management', label: 'إدارة الصفحات' },
   { id: 'ads', label: 'الحملات الإعلانية' },
+  { id: 'identity', label: 'الهوية البصرية' },
 ];
 
 export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
@@ -135,15 +138,16 @@ export const CAPABILITIES: CapabilityItem[] = [
   {
     id: 'creative-strategy',
     number: '04',
-    category: 'photography',
-    categoryLabel: 'التصوير والمحتوى',
-    title: 'صناعة الهوية البصرية للمتاجر والمشاريع',
+    category: 'identity',
+    categoryLabel: 'الهوية البصرية',
+    title: 'تصميم الهوية البصرية للمشاريع والمتاجر',
     summary:
-      'نبني طابعاً بصرياً موحداً يميز حسابك في السوق المحلي ويجعل العميل يتعرف على علامتك فور رؤية منشوراتك.',
+      'نصمم لمشروعك هوية بصرية متكاملة تميزه في السوق المحلي وتجعل العميل يتعرف على علامتك فور رؤيتها، من الشعار حتى قوالب المنشورات.',
     deliverables: [
-      'تصميم قوالب منشورات وستوري قابلة للتكرار',
-      'توجيه إبداعي متكامل لأسلوب التصوير والألوان',
-      'تطوير أفكار محتوى موسمية للعروض والإطلاقات',
+      'تصميم الشعار واختيار الألوان والخطوط المناسبة لمجالك',
+      'دليل هوية مختصر يحدد استخدام الشعار والألوان',
+      'قوالب منشورات وستوري قابلة للتكرار بنفس الطابع',
+      'توجيه إبداعي لأسلوب التصوير ليتوافق مع هوية العلامة',
     ],
     span: 'wide',
   },
@@ -283,6 +287,7 @@ export const PROJECT_SCOPES = [
   { id: 'shoot-pack', label: 'جلسة تصوير وصناعة محتوى', estimate: 'تسليم خلال ٥ – ٧ أيام' },
   { id: 'monthly-mgmt', label: 'إدارة فيسبوك وإنستغرام + تصوير', estimate: 'اشتراك شهري متكامل' },
   { id: 'ads-mgmt', label: 'إدارة حملات إعلانية ممولة', estimate: 'تجهيز وإطلاق خلال ٤٨ ساعة' },
+  { id: 'brand-identity', label: 'تصميم الهوية البصرية للمشروع', estimate: 'تسليم خلال ٧ – ١٠ أيام' },
 ] as const;
 
 export const BUDGET_RANGES = [
