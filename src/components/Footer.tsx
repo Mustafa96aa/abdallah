@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from '../data/landingData';
+import { CONTACT_PHONE, CONTACT_PHONE_DISPLAY } from '../data/landingData';
 
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
@@ -63,11 +63,11 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-rose-200/75">
           <p>© ٢٠٢٦ عبد الله لصناعة المحتوى والإعلان. جميع الحقوق محفوظة.</p>
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
+            href={`tel:${CONTACT_PHONE}`}
             className="hover:text-white transition-colors"
             dir="ltr"
           >
-            {CONTACT_EMAIL}
+            {CONTACT_PHONE_DISPLAY}
           </a>
         </div>
       </div>

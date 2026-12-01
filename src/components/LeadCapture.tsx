@@ -2,8 +2,10 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, ArrowLeft } from 'lucide-react';
 import {
   BUDGET_RANGES,
-  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
   PROJECT_SCOPES,
+  WHATSAPP_URL,
 } from '../data/landingData';
 import { LeadsUnavailableError, submitLead } from '../lib/leadsRepository';
 
@@ -116,7 +118,7 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
       setStatus('idle');
       if (err instanceof LeadsUnavailableError) {
         setSubmitError(
-          'خدمة استلام الطلبات غير مفعّلة حالياً. يمكنك مراسلتي مباشرة عبر البريد الإلكتروني.'
+          'خدمة استلام الطلبات غير مفعّلة حالياً. يمكنك مراسلتي مباشرة عبر واتساب.'
         );
       } else {
         setSubmitError(
@@ -140,10 +142,8 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
     notesEditedByUser.current = false;
   };
 
-  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `طلب تعاون: ${selectedScopeObj.label}`
-  )}&body=${encodeURIComponent(
-    `الاسم: ${name}\nالتواصل: ${contact}\nالعلامة: ${company}\nالخدمة: ${selectedScopeObj.label}\nالميزانية: ${budget}\n\n${notes}`
+  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(
+    `طلب تعاون: ${selectedScopeObj.label}\nالاسم: ${name}\nالتواصل: ${contact}\nالعلامة: ${company}\nالميزانية: ${budget}\n\n${notes}`
   )}`;
 
   const optionBase =
@@ -176,11 +176,11 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
               <div>
                 <div className="text-rose-200">التواصل المباشر</div>
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={`tel:${CONTACT_PHONE}`}
                   className="font-semibold text-white hover:text-rose-200 underline underline-offset-4"
                   dir="ltr"
                 >
-                  {CONTACT_EMAIL}
+                  {CONTACT_PHONE_DISPLAY}
                 </a>
               </div>
             </div>
@@ -230,10 +230,10 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
                       <span>{submitError}</span>
                     </p>
                     <a
-                      href={mailtoHref}
+                      href={whatsappHref}
                       className="inline-block text-xs font-semibold underline underline-offset-4"
                     >
-                      إرسال الطلب عبر تطبيق البريد
+                      إرسال الطلب عبر واتساب
                     </a>
                   </div>
                 )}
@@ -242,7 +242,7 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
                   <legend className="block text-sm font-semibold text-neutral-950 mb-3">
                     الخدمة المطلوبة
                   </legend>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {PROJECT_SCOPES.map((item) => (
                       <label key={item.id} className="relative block">
                         <input
