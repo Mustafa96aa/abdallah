@@ -33,7 +33,7 @@ export async function submitLead(input: LeadInput): Promise<void> {
 
   if (error) {
     throw new Error(
-      'تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو مراسلتي مباشرة عبر البريد.'
+      'تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو مراسلتي مباشرة عبر واتساب.'
     );
   }
 }
