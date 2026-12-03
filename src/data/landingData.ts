@@ -291,7 +291,7 @@ export const PROJECT_SCOPES = [
 ] as const;
 
 export const BUDGET_RANGES = [
-  '٦٠ – ١٠٠ دولار',
-  '١٠٠ – ١٥٠ دولار',
-  '١٥٠ – ٢٠٠ دولار',
+  '75 - 100 دولار',
+  '100 - 150 دولار',
+  '150 - 200 دولار',
 ] as const;
