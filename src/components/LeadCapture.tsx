@@ -64,19 +64,14 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
     }
 
     const trimmedContact = normalizeDigits(contact.trim());
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phonePattern = /^\+?[\d\s()-]{8,}$/;
     const digitsCount = trimmedContact.replace(/\D/g, '').length;
 
-    if (!trimmedContact) {
-      nextErrors.contact = 'يرجى إدخال رقم الواتساب أو البريد الإلكتروني.';
-    } else if (
-      !emailPattern.test(trimmedContact) &&
-      !(phonePattern.test(trimmedContact) && digitsCount >= 8)
-    ) {
-      nextErrors.contact =
-        'يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف مكون من ٨ أرقام على الأقل.';
-    }
+   if (!trimmedContact) {
+  nextErrors.contact = 'يرجى إدخال رقم الواتساب للتواصل.';
+} else if (!(phonePattern.test(trimmedContact) && digitsCount >= 8)) {
+  nextErrors.contact = 'يرجى إدخال رقم هاتف صحيح مكون من ٨ أرقام على الأقل.';
+}
 
     return nextErrors;
   };
@@ -344,13 +339,14 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
                     htmlFor="lead-contact"
                     className="block text-sm font-semibold text-neutral-950 mb-2"
                   >
-                    رقم الواتساب أو البريد الإلكتروني *
+                    رقم الواتساب للتواصل  *
                   </label>
                   <input
                     ref={contactRef}
                     id="lead-contact"
                     type="text"
-                    autoComplete="email"
+                    autoComplete="tel"
+                    inputMode="tel"
                     maxLength={120}
                     value={contact}
                     onChange={(e) => {
