@@ -354,7 +354,7 @@ export function LeadCapture({ prefill }: LeadCaptureProps) {
                       if (errors.contact)
                         setErrors((prev) => ({ ...prev, contact: undefined }));
                     }}
-                    placeholder="name@company.com أو 05xxxxxxxx"
+                    placeholder="  09xxxxxxxx"
                     dir="ltr"
                     aria-invalid={Boolean(errors.contact)}
                     aria-describedby={errors.contact ? 'lead-contact-error' : undefined}
